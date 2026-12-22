@@ -1,0 +1,25 @@
+Bootstrap: docker
+From: python:3.11-slim-bookworm
+
+# Build from the repository root:
+#   apptainer build canola.sif env/canola.def
+# Run (add --nv to use an NVIDIA GPU):
+#   apptainer exec --nv -B "$PWD" canola.sif python scripts/04_train.py --help
+
+%files
+    env/requirements.txt /opt/requirements.txt
+
+%post
+    pip install --no-cache-dir -r /opt/requirements.txt
+    python -c "import torch, torchvision, fastai, cv2, sklearn"
+
+%environment
+    export PYTHONNOUSERSITE=1
+    export MPLCONFIGDIR=/tmp/matplotlib
+
+%runscript
+    exec python "$@"
+
+%labels
+    paper https://doi.org/10.3390/rs16112041
+    source https://github.com/mikemcka/Canola_detection_dl

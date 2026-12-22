@@ -1,0 +1,13 @@
+# Direct dependencies. Used by environment.yml and canola.def.
+# Exact versions of every installed package: requirements.lock.txt
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1
+torchvision==0.20.1
+fastai==2.7.19
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+opencv-python-headless==4.10.0.84
+pillow==11.0.0
+matplotlib==3.9.3
+pytest==8.3.4

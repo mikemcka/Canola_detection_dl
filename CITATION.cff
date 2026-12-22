@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or the dataset, please cite the paper."
+title: "Canola_detection_dl"
+type: software
+license: MIT
+authors:
+  - {given-names: Michael, family-names: Mckay}
+repository-code: "https://github.com/mikemcka/Canola_detection_dl"
+preferred-citation:
+  type: article
+  title: "Focus on the Crop Not the Weed: Canola Identification for Precision Weed Management Using Deep Learning"
+  authors:
+    - {given-names: Michael, family-names: Mckay}
+    - {given-names: Monica F., family-names: Danilevicz}
+    - {given-names: Michael B., family-names: Ashworth}
+    - {given-names: Roberto Lujan, family-names: Rocha}
+    - {given-names: Shriprabha R., family-names: Upadhyaya}
+    - {given-names: Mohammed, family-names: Bennamoun}
+    - {given-names: David, family-names: Edwards}
+  journal: "Remote Sensing"
+  year: 2024
+  volume: 16
+  issue: 11
+  start: 2041
+  doi: 10.3390/rs16112041

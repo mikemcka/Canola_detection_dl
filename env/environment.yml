@@ -1,0 +1,10 @@
+# conda env create -f env/environment.yml && conda activate canola-seg
+name: canola-seg
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt
