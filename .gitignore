@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.sif
+/data/
+/runs/
+/results/new/
+/logs/
