@@ -102,3 +102,7 @@ The option `--as-published` of steps 2, 4 and 5 uses the method of the original 
 ```bash
 python -m pytest
 ```
+
+## Licence
+
+The code has the MIT licence (see [LICENSE](LICENSE)). The licence does not cover the figshare dataset.

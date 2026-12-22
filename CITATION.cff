@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or the dataset, please cite the paper."
 title: "Canola_detection_dl"
 type: software
+license: MIT
 authors:
   - {given-names: Michael, family-names: Mckay}
 repository-code: "https://github.com/mikemcka/Canola_detection_dl"
