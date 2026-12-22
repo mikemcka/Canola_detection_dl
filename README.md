@@ -78,11 +78,24 @@ Start at step 3 to use the published tiles.
 The original files are in commit
 [`5be06fc`](https://github.com/mikemcka/Canola_detection_dl/tree/5be06fc).
 
-## Differences between the original code and the paper
+## Corrections
 
-See [docs/differences.md](docs/differences.md). Read it before you compare new results with Table 1 or use the
-published masks. The scripts use the corrected method. The option `--as-published` of steps 2, 4 and 5 uses the
-method of the original code.
+- **Class values:** in the published masks, canola is 2 and other plants are 1. Section 2.6 of the paper gives these
+  two values the other way around.
+- **Table 1:** the scores are the mean of soil, other plant and canola, not the scores of canola only.
+  `05_evaluate.py` also writes the scores of each class.
+- **Number of images:** 3,799 is the number of training tiles. The dataset has 4,221 tiles from 310 photos.
+- **Holdout set:** single tiles were held out, so tiles of one photo can be in both the training set and the holdout
+  set. For new work, use `03_split_data.py --by-photo`.
+- **Mask resizing:** the original code averaged class values when it reduced the masks. Some canola edges in the
+  published masks are therefore labelled as other plant, and the VGG-16 scores in Table 1 are affected. The scripts now
+  use nearest-neighbour resizing.
+- **Folds:** the script that made the folds of the paper was not kept. `03_split_data.py` makes five new folds that do
+  not overlap.
+- **Training settings:** the original scripts used batch sizes of 5 (ResNet) and 2 (VGG-16) and stopped after 5 epochs
+  without improvement. `04_train.py` uses these values.
+
+The option `--as-published` of steps 2, 4 and 5 uses the method of the original code.
 
 ## Tests
 
