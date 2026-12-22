@@ -22,12 +22,18 @@ Single tiles were assigned at random, so tiles of the same photo are in both the
 The scores therefore do not show how a model performs on new photos. `03_split_data.py --by-photo` keeps all tiles
 of a photo in one set.
 
-**Folds.** The paper describes five separate folds. In the original split notebook, each of the five lists contains
-the training part and the validation part, that is, every training tile. With these lists, the training scripts use
-each tile four times for training and also use all tiles for validation. Early stopping and the choice of the best
-epoch are then based on tiles that the model was trained on. The holdout tiles are not in the lists. The notebook in
-the repository made the lists for the 224 px tiles; the file for the 500 px tiles was not kept, so it is not certain
-that it had the same content. `03_split_data.py` makes five folds that do not overlap.
+**Folds.** The paper describes five separate folds. The script that made the folds for the models in the paper was not
+kept, so the tiles in each fold are not known. The repository had two other versions of the split:
+
+- `Holdout_training_split.ipynb` makes five lists for the 224 px tiles.
+- `unet_testing.ipynb` copies an earlier set of tiles into five folders (`kfold/0` to `kfold/4`).
+
+In both versions, each fold contains the training part and the validation part, that is, every tile. With such lists, the
+training scripts use each tile four times for training and also use all tiles for validation, so early stopping and the
+choice of the best epoch are based on tiles that the model was trained on. `unet_testing.ipynb` also reads a later set
+of folders (`split/split_0` to `split/split_4`); the script that made them was not kept. The holdout tiles were
+separated before the folds were made, so this does not put holdout tiles in the training set. `03_split_data.py` makes
+five folds that do not overlap. `04_train.py --as-published` uses the lists of the original split notebook.
 
 **Settings.** The paper and the original training scripts give different values. `04_train.py` uses the values of
 the scripts.

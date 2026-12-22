@@ -35,7 +35,7 @@ p.add_argument("--seed", type=int, default=33)
 p.add_argument("--limit", type=int, help="use only this many tiles per set (quick test)")
 p.add_argument("--as-published", action="store_true",
                help="use every training tile four times for training and once for validation, "
-                    "as the original fold file did")
+                    "as the fold lists of the original split notebook do")
 a = p.parse_args()
 
 encoder, size, batch_size = MODELS[a.model]
